@@ -13,12 +13,6 @@
 1. Double-click **`OPEN_PORTFOLIO.bat`**
 2. Portfolio opens in your browser
 
-### Deploy Online
-1. Visit [Netlify](https://www.netlify.com/)
-2. Drag & drop this folder
-3. Get live URL instantly
-4. Share with clients
-
 ---
 
 ## ✨ Features
@@ -357,3 +351,4 @@ Email sent to andoqv14@gmail.com
 
 **Made with ❤️ and lots of ☕ by Andres**  
 **Elite Full Stack Developer**
+
