@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Frontend Developer Portfolio</title>
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" href="logo.png" as="image">
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="additional-styles.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="https://i.pravatar.cc">
+    <link rel="dns-prefetch" href="https://formspree.io">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button id="langToggle" class="lang-btn">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="currentLang">EN</span>
+        </button>
+    </div>
+
+    <!-- Menu Overlay (for dimming content when menu is open) -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Right Side Menu Toggle -->
+    <div class="menu-toggle" id="menuToggle" title="Toggle Menu">
+        <svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </div>
+
+    <nav class="side-menu" id="sideMenu">
+        <div class="menu-logo">
+            <img src="logo.png" alt="Andres Portfolio Logo">
+        </div>
+        <ul class="menu-items">
+            <li class="menu-item" data-section="hero">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span data-en="Home" data-es="Inicio">Home</span>
+            </li>
+            <li class="menu-item" data-section="about">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span data-en="About" data-es="Acerca">About</span>
+            </li>
+            <li class="menu-item" data-section="projects">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span data-en="Projects" data-es="Proyectos">Projects</span>
+            </li>
+            <li class="menu-item" data-section="testimonials">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span data-en="Testimonials" data-es="Testimonios">Testimonials</span>
+            </li>
+            <li class="menu-item" data-section="contact">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span data-en="Contact" data-es="Contacto">Contact</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="parallax-layer layer-1"></div>
+            <div class="parallax-layer layer-2"></div>
+            <div class="parallax-layer layer-3"></div>
+            
+            <div class="hero-content">
+                <div class="hero-label floating">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span data-en="Elite Frontend Developer" data-es="Desarrollador Frontend Elite">Elite Frontend Developer</span>
+                </div>
+                <h1 class="hero-title shine-effect">
+                    <span data-en="I turn your 💡 ideas into modern, fast, and secure websites, ready to attract clients and 📈 boost your business from day one." data-es="Convierto tus 💡 ideas en sitios web modernos, rápidos y seguros, listos para atraer clientes y 📈 impulsar tu negocio desde el primer día.">I turn your 💡 ideas into modern, fast, and secure websites, ready to attract clients and 📈 boost your business from day one.</span>
+                </h1>
+                <p class="hero-subtitle" data-en="I provide 🛡️ secure hosting, a free platform subdomain, and guidance if you want a 👑 custom domain with the best providers." data-es="Proporciono 🛡️ hosting seguro, un subdominio de plataforma gratuito, y orientación si deseas un 👑 dominio personalizado con los mejores proveedores.">
+                    I provide 🛡️ secure hosting, a free platform subdomain, and guidance if you want a 👑 custom domain with the best providers.
+                </p>
+                <button class="cta-button glow-hover" data-section="contact">
+                    <span data-en="Get a free quote" data-es="Obtener cotización gratis">Get a free quote</span>
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="scroll-indicator floating">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Sections will be loaded via sections.html -->
+        <div id="sectionsContainer"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Andres Logo" class="footer-logo">
+                    <h3 data-en="Andres, Elite Full Stack Developer" data-es="Andres, Desarrollador Full Stack Elite">Andres, Elite Full Stack Developer</h3>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 data-en="Quick Links" data-es="Enlaces Rápidos">Quick Links</h4>
+                        <ul>
+                            <li><a href="#hero" data-en="Home" data-es="Inicio">Home</a></li>
+                            <li><a href="#about" data-en="About" data-es="Acerca">About</a></li>
+                            <li><a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a></li>
+                            <li><a href="#testimonials" data-en="Testimonials" data-es="Testimonios">Testimonials</a></li>
+                            <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 data-en="Services" data-es="Servicios">Services</h4>
+                        <ul>
+                            <li data-en="Web Development" data-es="Desarrollo Web">Web Development</li>
+                            <li data-en="Mobile Apps" data-es="Apps Móviles">Mobile Apps</li>
+                            <li data-en="E-Commerce" data-es="E-Commerce">E-Commerce</li>
+                            <li data-en="UI/UX Design" data-es="Diseño UI/UX">UI/UX Design</li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 data-en="Contact" data-es="Contacto">Contact</h4>
+                        <ul>
+                            <li>
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                <span data-en="Available Worldwide" data-es="Disponible Mundialmente">Available Worldwide</span>
+                            </li>
+                            <li>
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                <span data-en="Use Contact Form" data-es="Usar Formulario de Contacto">Use Contact Form</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M15 9a3 3 0 0 0-6 0v6a3 3 0 0 0 6 0"></path>
+                        </svg>
+                        <span id="currentYear">2025</span> Andres. 
+                        <span data-en="All rights reserved" data-es="Todos los derechos reservados">All rights reserved</span>.
+                    </p>
+                </div>
+                <div class="footer-disclaimer">
+                    <p class="disclaimer-text" data-en="This website is currently for testing purposes. 🛠️" data-es="Este sitio web es actualmente para fines de prueba. 🛠️">
+                        This website is currently for testing purposes. 🛠️
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
